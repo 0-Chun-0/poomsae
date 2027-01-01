@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Aucune donnée ne peut partir vers un autre site -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:" />
+  <title>Poomse Coach</title>
+  <meta name="theme-color" content="#101828" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Poomse" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icone-512.png" />
+  <link rel="apple-touch-icon" href="./icone-180.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="accueil" class="ecran">
+    <h1>Poomse Coach</h1>
+    <p>Filme un poomse, puis revois-le au ralenti avec le squelette dessiné sur le corps.</p>
+    <button id="b-filmer" class="principal">Filmer</button>
+    <button id="b-choisir">Choisir une vidéo</button>
+    <input type="file" id="fichier" accept="video/*" hidden />
+    <p id="message" role="status"></p>
+    <section>
+      <h2>Pour une bonne détection</h2>
+      <ul>
+        <li>Téléphone posé, immobile, à hauteur de hanche</li>
+        <li>Corps entier visible pendant tout le poomse, pieds compris</li>
+        <li>Une seule personne dans l'image, bien éclairée</li>
+      </ul>
+    </section>
+    <p class="note" id="hors-ligne">La vidéo reste dans ton téléphone, elle n'est envoyée nulle part.</p>
+  </main>
+
+  <main id="camera" class="ecran plein" hidden>
+    <video id="apercu" muted playsinline autoplay></video>
+    <div id="cadrage" role="status"></div>
+    <div id="compte" aria-live="assertive"></div>
+    <div class="barre">
+      <div class="reglages">
+        <label>Départ dans
+          <select id="delai"><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select>
+        </label>
+        <label>Arrêt
+          <select id="duree"><option value="0">à la main</option><option value="45">après 45 s</option><option value="60" selected>après 1 min</option><option value="90">après 1 min 30</option></select>
+        </label>
+      </div>
+      <div class="ligne">
+        <button id="b-retour-camera">Retour</button>
+        <button id="b-tourner">Autre caméra</button>
+        <button id="b-rec" class="principal">Démarrer</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="analyse" class="ecran" hidden>
+    <h1>Analyse en cours</h1>
+    <canvas id="vignette"></canvas>
+    <progress id="avance" max="1" value="0"></progress>
+    <p id="etape" role="status"></p>
+    <button id="b-annuler">Annuler</button>
+  </main>
+
+  <main id="lecteur" class="ecran plein" hidden>
+    <div id="scene"><video id="video" muted playsinline></video><canvas id="trace"></canvas></div>
+    <div class="barre">
+      <div id="angles"></div>
+      <div class="ligne temps"><input type="range" id="position" min="0" max="1" step="0.001" value="0" aria-label="Position dans la vidéo" /><span id="temps"></span></div>
+      <div class="ligne">
+        <button id="b-avant" aria-label="Image précédente">◀︎ 1</button>
+        <button id="b-lire" class="principal">Lecture</button>
+        <button id="b-apres" aria-label="Image suivante">1 ▶︎</button>
+        <select id="vitesse" aria-label="Vitesse"><option value="0.25">× 0,25</option><option value="0.5" selected>× 0,5</option><option value="1">× 1</option></select>
+      </div>
+      <div class="ligne">
+        <button id="b-squelette" class="actif">Squelette</button>
+        <button id="b-garder" hidden>Garder la vidéo</button>
+        <button id="b-fin">Terminer</button>
+      </div>
+      <p id="bilan" class="note"></p>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

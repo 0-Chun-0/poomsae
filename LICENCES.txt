@@ -1,0 +1,4 @@
+moteur.mjs, moteur-wasm.js, moteur-wasm.wasm et modele-pose.task viennent de MediaPipe (Google), licence Apache 2.0 :
+https://github.com/google-ai-edge/mediapipe - https://www.apache.org/licenses/LICENSE-2.0
+Les fichiers ont été renommés. modele-pose.task réunit les modèles officiels pose_detection et pose_landmark_full,
+auxquels l'information de normalisation des images a été ajoutée.
